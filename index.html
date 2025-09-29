@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essential GitHub Commands</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-theme">
+  <style>
+  
+
+    :root {
+      --primary: #2563eb;
+      --background: #f8fafc;
+      --card-bg: #fff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(30,41,59,0.06);
+      --copy-bg: #e0e7ef;
+      --copy-hover: #c7d2fe;
+      --success: #22c55e;
+    }
+    [data-theme="dark"] {
+      --background: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --copy-bg: #334155;
+      --copy-hover: #2563eb;
+    }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--background);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem 1rem;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 2rem 0 1.5rem 0;
+      justify-content: center;
+    }
+    .search-bar input {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: var(--card-bg);
+      color: var(--text);
+      transition: border 0.2s;
+    }
+    .toggle-dark {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 1rem;
+      margin-left: 0.5rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .category-btn {
+      background: var(--copy-bg);
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .category-btn.active, .category-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .commands {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1.2rem 1rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      position: relative;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 6px 24px rgba(37,99,235,0.10);
+    }
+    .card-title {
+      font-weight: 600;
+      font-size: 1.08rem;
+      margin-bottom: 0.2rem;
+      color: var(--primary);
+    }
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+    }
+    .card-shortcut {
+      font-size: 0.92rem;
+      color: var(--muted);
+      background: var(--copy-bg);
+      border-radius: 4px;
+      padding: 0.1rem 0.5rem;
+      display: inline-block;
+      margin-bottom: 0.2rem;
+    }
+    pre {
+      margin: 0;
+      background: none;
+      padding: 0;
+    }
+    code {
+      font-size: 1rem;
+      border-radius: 6px;
+      background: none;
+      color: inherit;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      background: var(--copy-bg);
+      border: none;
+      border-radius: 6px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .copy-btn.copied {
+      background: var(--success);
+      color: #fff;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 1rem 0.2rem 2rem 0.2rem; }
+      .commands { grid-template-columns: 1fr; }
+      .card { padding: 1rem 0.7rem 0.8rem 0.7rem; }
+    }
+    ::selection { background: #c7d2fe; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Essential GitHub Commands</h1>
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="Search commands or categories..." autocomplete="off">
+      <button class="toggle-dark" id="toggle-dark" title="Toggle dark mode">🌙</button>
+    </div>
+    <div class="categories" id="categories"></div>
+    <div class="commands" id="commands"></div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>
+    // Command data
+    const commands = [
+      {
+        category: 'Repository Management',
+        title: 'Clone a repository',
+        command: 'git clone <repo-url>',
+        description: 'Download a repository from GitHub to your local machine.',
+        shortcut: '',
+      },
+      {
+        category: 'Repository Management',
+        title: 'Initialize a new repository',
+        command: 'git init',
+        description: 'Create a new local Git repository.',
+        shortcut: '',
+      },
+      {
+        category: 'Repository Management',
+        title: 'Check repository status',
+        command: 'git status',
+        description: 'Show the working tree status and staged changes.',
+        shortcut: '',
+      },
+      {
+        category: 'Repository Management',
+        title: 'Add files to staging',
+        command: 'git add <file>',
+        description: 'Add file(s) to the staging area for the next commit.',
+        shortcut: '',
+      },
+      {
+        category: 'Repository Management',
+        title: 'Commit changes',
+        command: 'git commit -m "<message>"',
+        description: 'Record staged changes to the repository with a message.',
+        shortcut: 'Ctrl+Enter',
+      },
+      {
+        category: 'Repository Management',
+        title: 'View commit history',
+        command: 'git log',
+        description: 'Show the commit history for the current branch.',
+        shortcut: '',
+      },
+      {
+        category: 'Branching & Merging',
+        title: 'Create a new branch',
+        command: 'git branch <branch-name>',
+        description: 'Create a new branch.',
+        shortcut: '',
+      },
+      {
+        category: 'Branching & Merging',
+        title: 'Switch branches',
+        command: 'git checkout <branch-name>',
+        description: 'Switch to another branch.',
+        shortcut: '',
+      },
+      {
+        category: 'Branching & Merging',
+        title: 'Create and switch branch',
+        command: 'git checkout -b <branch-name>',
+        description: 'Create a new branch and switch to it.',
+        shortcut: '',
+      },
+      {
+        category: 'Branching & Merging',
+        title: 'Merge a branch',
+        command: 'git merge <branch-name>',
+        description: 'Merge the specified branch into the current branch.',
+        shortcut: '',
+      },
+      {
+        category: 'Branching & Merging',
+        title: 'Delete a branch',
+        command: 'git branch -d <branch-name>',
+        description: 'Delete a local branch.',
+        shortcut: '',
+      },
+      {
+        category: 'Collaboration',
+        title: 'Push changes',
+        command: 'git push',
+        description: 'Upload local commits to the remote repository.',
+        shortcut: '',
+      },
+      {
+        category: 'Collaboration',
+        title: 'Pull changes',
+        command: 'git pull',
+        description: 'Fetch and merge changes from the remote repository.',
+        shortcut: '',
+      },
+      {
+        category: 'Collaboration',
+        title: 'Add remote repository',
+        command: 'git remote add origin <url>',
+        description: 'Add a new remote repository.',
+        shortcut: '',
+      },
+      {
+        category: 'Collaboration',
+        title: 'Fetch from remote',
+        command: 'git fetch',
+        description: 'Download objects and refs from another repository.',
+        shortcut: '',
+      },
+      {
+        category: 'Collaboration',
+        title: 'Set upstream branch',
+        command: 'git push -u origin <branch>',
+        description: 'Push branch and set remote as upstream.',
+        shortcut: '',
+      },
+      {
+        category: 'Stashing & Cleaning',
+        title: 'Stash changes',
+        command: 'git stash',
+        description: 'Temporarily save changes that are not ready to commit.',
+        shortcut: '',
+      },
+      {
+        category: 'Stashing & Cleaning',
+        title: 'Apply stashed changes',
+        command: 'git stash apply',
+        description: 'Re-apply previously stashed changes.',
+        shortcut: '',
+      },
+      {
+        category: 'Stashing & Cleaning',
+        title: 'Remove untracked files',
+        command: 'git clean -fd',
+        description: 'Remove untracked files and directories.',
+        shortcut: '',
+      },
+      {
+        category: 'Undo & Reset',
+        title: 'Undo last commit (keep changes)',
+        command: 'git reset --soft HEAD~1',
+        description: 'Undo the last commit but keep changes staged.',
+        shortcut: '',
+      },
+      {
+        category: 'Undo & Reset',
+        title: 'Unstage a file',
+        command: 'git reset <file>',
+        description: 'Unstage a file from the staging area.',
+        shortcut: '',
+      },
+      {
+        category: 'Undo & Reset',
+        title: 'Discard local changes',
+        command: 'git checkout -- <file>',
+        description: 'Discard local changes to a file.',
+        shortcut: '',
+      },
+      {
+        category: 'Tagging',
+        title: 'Create a tag',
+        command: 'git tag <tag-name>',
+        description: 'Create a new tag reference.',
+        shortcut: '',
+      },
+      {
+        category: 'Tagging',
+        title: 'Push tags',
+        command: 'git push --tags',
+        description: 'Push all local tags to the remote repository.',
+        shortcut: '',
+      },
+      {
+        category: 'Configuration',
+        title: 'Set username',
+        command: 'git config --global user.name "<name>"',
+        description: 'Set the global username for Git commits.',
+        shortcut: '',
+      },
+      {
+        category: 'Configuration',
+        title: 'Set email',
+        command: 'git config --global user.email "<email>"',
+        description: 'Set the global email for Git commits.',
+        shortcut: '',
+      },
+      {
+        category: 'Configuration',
+        title: 'List config',
+        command: 'git config --list',
+        description: 'List all Git configuration settings.',
+        shortcut: '',
+      },
+    ];
+
+    // Get unique categories
+    const categories = Array.from(new Set(commands.map(cmd => cmd.category)));
+    const categoriesDiv = document.getElementById('categories');
+    const commandsDiv = document.getElementById('commands');
+    const searchInput = document.getElementById('search');
+    let activeCategory = '';
+
+    // Render category buttons
+    function renderCategories() {
+      categoriesDiv.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.textContent = 'All';
+      allBtn.className = 'category-btn' + (activeCategory === '' ? ' active' : '');
+      allBtn.onclick = () => { activeCategory = ''; renderCategories(); renderCommands(); };
+      categoriesDiv.appendChild(allBtn);
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.textContent = cat;
+        btn.className = 'category-btn' + (activeCategory === cat ? ' active' : '');
+        btn.onclick = () => { activeCategory = cat; renderCategories(); renderCommands(); };
+        categoriesDiv.appendChild(btn);
+      });
+    }
+
+    // Render command cards
+    function renderCommands() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      let filtered = commands.filter(cmd =>
+        (activeCategory === '' || cmd.category === activeCategory) &&
+        (
+          cmd.title.toLowerCase().includes(keyword) ||
+          cmd.command.toLowerCase().includes(keyword) ||
+          cmd.description.toLowerCase().includes(keyword) ||
+          cmd.category.toLowerCase().includes(keyword)
+        )
+      );
+      commandsDiv.innerHTML = '';
+      if (filtered.length === 0) {
+        commandsDiv.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:var(--muted);">No commands found.</div>';
+        return;
+      }
+      filtered.forEach((cmd, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'region');
+        card.setAttribute('aria-label', cmd.title);
+        // Card content
+        card.innerHTML = `
+          <div class="card-title">${cmd.title}</div>
+          <div class="card-desc">${cmd.description}</div>
+          ${cmd.shortcut ? `<div class="card-shortcut">Shortcut: ${cmd.shortcut}</div>` : ''}
+          <pre><code class="language-bash">${cmd.command.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>
+          <button class="copy-btn" title="Copy command" aria-label="Copy command"><span>📋</span>Copy</button>
+        `;
+        // Copy button logic
+        const copyBtn = card.querySelector('.copy-btn');
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(cmd.command);
+          copyBtn.classList.add('copied');
+          copyBtn.innerHTML = '<span>✅</span>Copied!';
+          setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtn.innerHTML = '<span>📋</span>Copy';
+          }, 1200);
+        };
+        // Keyboard shortcut for copy (Enter or Ctrl+C)
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || (e.ctrlKey && e.key.toLowerCase() === 'c')) {
+            copyBtn.click();
+          }
+        });
+        commandsDiv.appendChild(card);
+        // Syntax highlight
+        setTimeout(() => {
+          const code = card.querySelector('code');
+          if (code) window.hljs.highlightElement(code);
+        }, 0);
+      });
+    }
+
+    // Search/filter logic
+    searchInput.addEventListener('input', () => renderCommands());
+
+    // Dark mode logic
+    const darkBtn = document.getElementById('toggle-dark');
+    function setTheme(dark) {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.getElementById('hljs-theme').href = dark
+        ? 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css'
+        : 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      darkBtn.textContent = dark ? '☀️' : '🌙';
+    }
+    darkBtn.onclick = () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
+    // Auto theme
+    const userTheme = localStorage.getItem('theme');
+    setTheme(userTheme === 'dark' || (!userTheme && window.matchMedia('(prefers-color-scheme: dark)').matches));
+
+    // Keyboard navigation: Ctrl+F focuses search
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Initial render
+    renderCategories();
+    renderCommands();
+  </script>
+</body>
+</html>
